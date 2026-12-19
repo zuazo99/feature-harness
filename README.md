@@ -35,15 +35,34 @@ Versión 0.1.0.
 
 Los tres primeros hooks solo actúan dentro de su subagente. La sesión principal no queda limitada.
 
-## Instalarlo
+## Requisitos
 
-Mientras lo pruebas, para una sola sesión:
+- Claude Code.
+- `jq`: lo usan los hooks de shell. Sin él, bloquean todas las llamadas por seguridad.
+- Python 3: lo usan los hooks y los scripts.
+- Pillow, solo si vas a usar la comparación de capturas (`compare_images.py`).
+
+En macOS:
 
 ```bash
-claude --plugin-dir ~/git/feature-harness
+brew install jq python
 ```
 
-Instalado desde GitHub:
+En Debian o Ubuntu:
+
+```bash
+sudo apt install jq python3
+```
+
+Pillow, si la necesitas:
+
+```bash
+python3 -m pip install Pillow
+```
+
+## Instalarlo
+
+Desde GitHub, para todas las sesiones:
 
 ```bash
 claude plugin marketplace add zuazo99/feature-harness
@@ -53,7 +72,17 @@ claude plugin marketplace add zuazo99/feature-harness
 claude plugin install feature-harness@feature-harness
 ```
 
-Los hooks de shell necesitan `jq`. Sin él, bloquean por seguridad. Los scripts usan Python 3, y `compare_images.py` necesita Pillow.
+Para coger una versión nueva:
+
+```bash
+claude plugin marketplace update feature-harness
+```
+
+Para probar una copia local, solo en una sesión:
+
+```bash
+claude --plugin-dir ~/git/feature-harness
+```
 
 ## Empezar un proyecto
 
