@@ -46,7 +46,7 @@ claude --plugin-dir ~/git/feature-harness
 Instalado desde GitHub:
 
 ```bash
-claude plugin marketplace add <usuario>/<repo>
+claude plugin marketplace add zuazo99/feature-harness
 ```
 
 ```bash
@@ -128,3 +128,7 @@ claude plugin validate .
 - Una feature completa con `feature-flow` en un proyecto nuevo.
 - El bloque de diseño fuera de Android.
 - La instalación desde el marketplace.
+
+## Licencia
+
+MIT (ver `LICENSE`). Las skills que parten del curso (`build-brief`, `harness-starter`, `feature-spec`, `feature-implementer`, `feature-validator` y `feature-flow`) mantienen además la licencia de su repositorio original.

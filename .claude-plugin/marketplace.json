@@ -1,6 +1,8 @@
 {
   "name": "feature-harness",
-  "owner": {"name": "Gaizka Zuazo"},
+  "owner": {
+    "name": "Gaizka Zuazo"
+  },
   "plugins": [
     {
       "name": "feature-harness",
@@ -8,5 +10,6 @@
       "description": "Planner, implementer, validator y design-reviewer con aceptación humana, contratos de pantalla y hooks por papel",
       "version": "0.1.0"
     }
-  ]
+  ],
+  "description": "Harness agéntico feature a feature para Claude Code: planner, implementer, validator y design-reviewer con aceptación humana"
 }

@@ -2,6 +2,18 @@
   "name": "feature-harness",
   "version": "0.1.0",
   "description": "Harness agéntico para llevar un proyecto feature a feature: brief de producto, arranque del repo, planner → implementer → validator → design-reviewer con aceptación humana, contratos de pantalla, comparación visual antes/después, auditoría del harness y hooks que separan los papeles.",
-  "author": {"name": "Gaizka Zuazo"},
-  "keywords": ["harness", "agents", "spec-driven", "feature-flow", "design-review", "hooks"]
+  "author": {
+    "name": "Gaizka Zuazo"
+  },
+  "keywords": [
+    "harness",
+    "agents",
+    "spec-driven",
+    "feature-flow",
+    "design-review",
+    "hooks"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/zuazo99/feature-harness",
+  "homepage": "https://github.com/zuazo99/feature-harness"
 }
