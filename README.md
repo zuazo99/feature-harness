@@ -13,7 +13,7 @@ La idea central es separar los papeles:
 - el estado de cada feature vive en ficheros (`feature_list.json`, `PROGRESS.md`), no en la memoria del chat;
 - unos hooks deterministas impiden que un papel haga el trabajo de otro.
 
-Versión 0.1.0. Sale del harness que monté en un proyecto personal Android durante un curso. Parte de unas skills del curso, publicadas en abierto, que he adaptado y ampliado.
+Versión 0.1.0.
 
 ## Qué trae
 
@@ -131,4 +131,4 @@ claude plugin validate .
 
 ## Licencia
 
-MIT (ver `LICENSE`). Las skills que parten del curso (`build-brief`, `harness-starter`, `feature-spec`, `feature-implementer`, `feature-validator` y `feature-flow`) mantienen además la licencia de su repositorio original.
+MIT (ver `LICENSE`).
