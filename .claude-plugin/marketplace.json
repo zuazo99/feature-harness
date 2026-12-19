@@ -1,0 +1,12 @@
+{
+  "name": "feature-harness",
+  "owner": {"name": "Gaizka Zuazo"},
+  "plugins": [
+    {
+      "name": "feature-harness",
+      "source": "./",
+      "description": "Planner, implementer, validator y design-reviewer con aceptación humana, contratos de pantalla y hooks por papel",
+      "version": "0.1.0"
+    }
+  ]
+}

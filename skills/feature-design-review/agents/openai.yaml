@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Design Review"
+  short_description: "Review the visual design of one accepted visual feature."
+  default_prompt: "Use $feature-design-review to review the design of the implemented feature."

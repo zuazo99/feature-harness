@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harness Audit"
+  short_description: "Audit the integrity of the agent harness."
+  default_prompt: "Use $harness-audit to audit the harness after a change."
