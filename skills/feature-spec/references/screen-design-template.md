@@ -34,6 +34,8 @@ screenshots: <folder of the screenshot references>
 ---
 # <Pantalla>
 
+Tests: cada ID de elemento es una constante de `<Screen>Tags` que usan la pantalla (en Compose, `Modifier.testTag`) y los tests (`onNodeWithTag`), con un test por estado que comprueba sus elementos. Este documento no nombra los tests: la matriz con el fichero y la línea de cada uno sale de `design_trace.py <SCREEN>` (skill `feature-design-review` del plugin `feature-harness`).
+
 ## 1. Propósito
 One sentence: what the user decides or does here.
 
