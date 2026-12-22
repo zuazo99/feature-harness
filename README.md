@@ -72,17 +72,46 @@ claude plugin marketplace add zuazo99/feature-harness
 claude plugin install feature-harness@feature-harness
 ```
 
-Para coger una versión nueva:
-
-```bash
-claude plugin marketplace update feature-harness
-```
+Se instala para tu usuario: vale para todos tus proyectos y **no hace falta ningún `settings.json` en cada repo**.
 
 Para probar una copia local, solo en una sesión:
 
 ```bash
 claude --plugin-dir ~/git/feature-harness
 ```
+
+### Actualizaciones
+
+En los marketplaces de terceros, como este, la actualización automática viene **desactivada**. Dos formas de recibir versiones nuevas:
+
+- **Automática:** en Claude Code, `/plugin` → pestaña *Marketplaces* → `feature-harness` → activa la actualización automática. Desde entonces, al arrancar cada sesión, Claude Code mira el repo y actualiza el plugin. Una sesión que ya estaba abierta lo carga con `/reload-plugins`.
+- **A mano**, cuando quieras:
+
+  ```bash
+  claude plugin marketplace update feature-harness
+  ```
+
+Si tienes `DISABLE_AUTOUPDATER=1` o `DISABLE_UPDATES=1`, la actualización automática no se hace. Para que se haga igualmente, añade `FORCE_AUTOUPDATE_PLUGINS=1`.
+
+### Para todo un equipo en un repo (opcional)
+
+Si un repo lo usa más gente, puedes dejarlo configurado en el `.claude/settings.json` del repo, versionado. Al abrir el proyecto y confiar en la carpeta, a cada persona se le ofrece el marketplace con el plugin y la actualización automática activada:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "feature-harness": {
+      "source": { "source": "github", "repo": "zuazo99/feature-harness" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "feature-harness@feature-harness": true
+  }
+}
+```
+
+Si el fichero ya existe, añade solo esas dos claves. También puedes instalarlo solo para un proyecto con `claude plugin install feature-harness@feature-harness --scope project`, que escribe ese mismo fichero.
 
 ## Empezar un proyecto
 
