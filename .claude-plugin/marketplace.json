@@ -8,7 +8,7 @@
       "name": "feature-harness",
       "source": "./",
       "description": "Planner, implementer, validator y design-reviewer con aceptación humana, contratos de pantalla y hooks por papel",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "description": "Harness agéntico feature a feature para Claude Code: planner, implementer, validator y design-reviewer con aceptación humana"

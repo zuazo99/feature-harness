@@ -1,6 +1,6 @@
 {
   "name": "feature-harness",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Harness agéntico para llevar un proyecto feature a feature: brief de producto, arranque del repo, planner → implementer → validator → design-reviewer con aceptación humana, contratos de pantalla, comparación visual antes/después, auditoría del harness y hooks que separan los papeles.",
   "author": {
     "name": "Gaizka Zuazo"

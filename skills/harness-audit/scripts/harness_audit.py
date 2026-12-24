@@ -32,6 +32,8 @@ SCREENS = "docs/design/screens"
 TRACE = ".claude/skills/feature-design-review/scripts/design_trace.py"
 PLUGIN_TRACE = HERE.parents[1] / "feature-design-review/scripts/design_trace.py"
 HOOK_PATH = re.compile(r'\$CLAUDE_PROJECT_DIR\\?"?/([^"\\\s]+)')
+YAML_KEY_VAL = re.compile(r"^([ \t]*)(?:-\s+)?([A-Za-z0-9_-]+):[ \t]+(.+)$")
+BLOCK_SCALAR = re.compile(r"^[>|][+-]?[0-9]?(?:\s+#.*)?$")
 
 
 def optional_paths(root):
@@ -67,6 +69,32 @@ def frontmatter(text):
     return m.group(1) if m else ""
 
 
+def check_frontmatter_yaml(fm, rel):
+    problems = []
+    block_indent = None
+    for idx, line in enumerate(fm.splitlines(), start=2):
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(" \t"))
+        if block_indent is not None:
+            if indent > block_indent:
+                continue
+            block_indent = None
+        m = YAML_KEY_VAL.match(line)
+        if not m:
+            continue
+        val = m.group(3).strip()
+        if BLOCK_SCALAR.match(val):
+            block_indent = len(m.group(1))
+            continue
+        if val[0] in ("'", '"', "[", "{"):
+            continue
+        plain = val.split(" #", 1)[0].rstrip()
+        if ": " in plain or plain.endswith(":"):
+            problems.append(f"yaml      {rel}:{idx} unquoted frontmatter value contains ': ' (quote it or use '>-')")
+    return problems
+
+
 def check_skills(root):
     problems = []
     if not (root / ".claude/skills").is_dir():
@@ -76,7 +104,9 @@ def check_skills(root):
         if not skill.exists():
             problems.append(f"skills    {d.relative_to(root)} has no SKILL.md")
             continue
-        name = re.search(r"^name:\s*(\S+)", frontmatter(skill.read_text()), re.M)
+        fm = frontmatter(skill.read_text())
+        problems += check_frontmatter_yaml(fm, skill.relative_to(root))
+        name = re.search(r"^name:\s*(\S+)", fm, re.M)
         if not name or name.group(1) != d.name:
             problems.append(f"skills    {skill.relative_to(root)} name is not '{d.name}'")
     return problems
@@ -95,6 +125,7 @@ def check_agents(root):
     problems = []
     for agent in sorted((root / ".claude/agents").glob("*.md")):
         fm = frontmatter(agent.read_text())
+        problems += check_frontmatter_yaml(fm, agent.relative_to(root))
         block = re.search(r"^skills:\n((?:\s+-\s*\S+\n?)+)", fm, re.M)
         for skill in re.findall(r"-\s*(\S+)", block.group(1)) if block else []:
             if not (root / ".claude/skills" / skill / "SKILL.md").exists():
@@ -109,8 +140,13 @@ def check_agents(root):
 
 
 def check_rules(root):
-    return [f"rules     {r.relative_to(root)} does not point to a SKILL.md"
-            for r in sorted((root / ".claude/rules").glob("*.md")) if "SKILL.md" not in r.read_text()]
+    problems = []
+    for r in sorted((root / ".claude/rules").glob("*.md")):
+        text = r.read_text()
+        problems += check_frontmatter_yaml(frontmatter(text), r.relative_to(root))
+        if "SKILL.md" not in text:
+            problems.append(f"rules     {r.relative_to(root)} does not point to a SKILL.md")
+    return problems
 
 
 def check_features(features):

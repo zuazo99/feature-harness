@@ -1,6 +1,7 @@
 ---
 name: feature-design-review
-description: Independently review the visual design of one implemented feature whose feature_list.json entry has "visual": true, after feature-validator returned accept. Captures the "after" screens, compares them with the orchestrator's "before" baseline, runs deterministic design checks (touch targets, contrast), reviews new or changed screens against DESIGN.md and the design references, and returns accept/revise/block. Use when the user asks for a design review, visual QA or visual regression check of a feature, or when feature-flow launches the design-reviewer.
+description: >-
+  Independently review the visual design of one implemented feature whose feature_list.json entry has "visual": true, after feature-validator returned accept. Captures the "after" screens, compares them with the orchestrator's "before" baseline, runs deterministic design checks (touch targets, contrast), reviews new or changed screens against DESIGN.md and the design references, and returns accept/revise/block. Use when the user asks for a design review, visual QA or visual regression check of a feature, or when feature-flow launches the design-reviewer.
 ---
 
 # Feature Design Review

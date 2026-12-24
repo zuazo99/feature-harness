@@ -132,6 +132,20 @@ class HarnessAuditTest(unittest.TestCase):
 
         self.assertEqual(code, 0, out)
 
+    def test_unquoted_colon_space_in_frontmatter_is_reported(self):
+        write(self.root, ".claude/agents/worker.md",
+              '---\nname: worker\ndescription: Runs when entry has "visual": true.\nskills:\n  - feature-x\n---\n')
+        code, out = self.run_audit()
+        self.assertEqual(code, 1)
+        self.assertIn("unquoted frontmatter value contains ': '", out)
+        # Single-quoted and folded block scalars both pass
+        write(self.root, ".claude/agents/worker.md",
+              '---\nname: worker\ndescription: \'Runs when entry has "visual": true.\'\nskills:\n  - feature-x\n---\n')
+        self.assertEqual(self.run_audit()[0], 0)
+        write(self.root, ".claude/skills/feature-x/SKILL.md",
+              '---\nname: feature-x\ndescription: >-\n  Runs when entry has "visual": true.\n---\nRead `../../../AGENTS.md`.\n')
+        self.assertEqual(self.run_audit()[0], 0)
+
     def test_cannot_audit_without_feature_list(self):
         os.remove(self.root / "feature_list.json")
         self.assertEqual(self.run_audit()[0], 2)

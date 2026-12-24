@@ -1,6 +1,6 @@
 ---
 name: design-reviewer
-description: Wrapper agent that delegates design review to the feature-design-review skill. Launched by the feature-flow skill after the validator accepts a feature whose feature_list.json entry has "visual": true; returns accept, revise or block.
+description: 'Wrapper agent that delegates design review to the feature-design-review skill. Launched by the feature-flow skill after the validator accepts a feature whose feature_list.json entry has "visual": true; returns accept, revise or block.'
 tools: Read, Glob, Grep, Bash
 skills:
   - feature-design-review
